@@ -7,7 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import com.thusitha.backend.exception.InstructorNotFoundException;
+import com.thusitha.backend.exception.BatchNotFoundException;
+import com.thusitha.backend.exception.DuplicateBatchException;
 import com.thusitha.backend.exception.DuplicateInstructorException;
 import com.thusitha.backend.exception.CourseNotFoundException;
 import com.thusitha.backend.exception.DuplicateCourseCodeException;
@@ -172,5 +173,50 @@ public class GlobalExceptionHandler {
         );
 
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+    // Handle Batch Not Found Exception
+    @ExceptionHandler(BatchNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleBatchNotFound(
+            BatchNotFoundException ex,
+            HttpServletRequest request
+    ) {
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                "Not Found",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+
+    // Handle Duplicate Batch Exception
+    @ExceptionHandler(DuplicateBatchException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateBatch(
+            DuplicateBatchException ex,
+            HttpServletRequest request
+    ) {
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.CONFLICT.value(),
+                "Conflict",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgument(
+            IllegalArgumentException ex,
+            HttpServletRequest request
+    ) {
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                "Bad Request",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 }
