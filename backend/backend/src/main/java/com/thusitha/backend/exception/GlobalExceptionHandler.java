@@ -7,23 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import com.thusitha.backend.exception.TrainingSessionNotFoundException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import jakarta.servlet.http.HttpServletRequest;
-import com.thusitha.backend.exception.ClassroomNotFoundException;
-import com.thusitha.backend.exception.DuplicateClassroomException;
-import com.thusitha.backend.exception.BatchNotFoundException;
-import com.thusitha.backend.exception.DuplicateBatchException;
-import com.thusitha.backend.exception.DuplicateInstructorException;
-import com.thusitha.backend.exception.CourseNotFoundException;
-import com.thusitha.backend.exception.DuplicateCourseCodeException;
-import com.thusitha.backend.exception.DuplicateEmailException;
-import com.thusitha.backend.exception.DuplicateEnrollmentException;
-import com.thusitha.backend.exception.EnrollmentNotFoundException;
+import com.thusitha.backend.exception.AttendanceNotFoundException;
+import com.thusitha.backend.exception.DuplicateAttendanceException;
 
-import java.time.LocalDateTime;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -252,6 +238,34 @@ public class GlobalExceptionHandler {
                 HttpStatus.CONFLICT.value(),
                 "Conflict",
                 ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+    @ExceptionHandler(AttendanceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleAttendanceNotFound(
+            AttendanceNotFoundException exception,
+            HttpServletRequest request
+    ) {
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                "Attendance Not Found",
+                exception.getMessage(),
+                request.getRequestURI()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+    @ExceptionHandler(DuplicateAttendanceException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateAttendance(
+            DuplicateAttendanceException exception,
+            HttpServletRequest request
+    ) {
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.CONFLICT.value(),
+                "Duplicate Attendance",
+                exception.getMessage(),
                 request.getRequestURI()
         );
 
