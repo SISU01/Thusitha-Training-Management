@@ -7,6 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.thusitha.backend.exception.TrainingSessionNotFoundException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import jakarta.servlet.http.HttpServletRequest;
 import com.thusitha.backend.exception.ClassroomNotFoundException;
 import com.thusitha.backend.exception.DuplicateClassroomException;
 import com.thusitha.backend.exception.BatchNotFoundException;
@@ -252,4 +257,5 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
+
 }
